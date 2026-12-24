@@ -2,6 +2,7 @@ import { cache } from "react";
 import { db } from "./db";
 import { articles } from "./content";
 import { STATIC_CONTENT_UPDATED_AT } from "./editorial";
+import { staticPost } from "./blog-static";
 
 export const getPage = cache(async (slug: string) => {
   try {
@@ -17,8 +18,10 @@ export const getPost = cache(async (slug: string) => {
     // Future-dated posts stay hidden until their publication date.
     return post?.published && (!post.publishedAt || post.publishedAt <= new Date()) ? post : null;
   } catch {
-    // Degrade to "not found" rather than a 500 while the editorial migration is
-    // pending or the database is unreachable, so crawlers never see a soft 500.
-    return null;
+    // Database unreachable: serve the article from the copy in this repository
+    // instead of a 404, so crawlers never see a soft 500 or a dead journal
+    // while the database is down. Only entries with a publication date are
+    // served, so an unpublished draft stays invisible.
+    return staticPost(slug);
   }
 });

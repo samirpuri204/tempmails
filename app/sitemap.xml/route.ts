@@ -2,6 +2,7 @@ import { escapeXml } from "@/lib/sitemap-xml";
 import { db } from "@/lib/db";
 import { publicIndexSettings, sitemapEntries } from "@/lib/seo-urls";
 import { siteOrigin } from "@/lib/site-url";
+import { staticPosts } from "@/lib/blog-static";
 
 // Cache the public URL list for ten minutes.
 export const revalidate = 600;
@@ -31,10 +32,11 @@ export async function GET(): Promise<Response> {
       sitemapHeaders(),
     );
   } catch {
-    // Without a database, serve the static content pages with no dates rather
-    // than an empty sitemap.
+    // Without a database, serve the static content pages and the published
+    // journal articles in this repository, which are the pages that still
+    // render, rather than a stale list of addresses that return 404.
     return new Response(
-      xml(sitemapEntries(siteOrigin(), [], [])),
+      xml(sitemapEntries(siteOrigin(), [], staticPosts())),
       sitemapHeaders(),
     );
   }

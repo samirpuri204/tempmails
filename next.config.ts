@@ -63,6 +63,11 @@ const config: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
   serverExternalPackages: ["mailparser"],
+  // The journal falls back to the article files in content/blog when the
+  // database is unreachable, so those files must ship with the server bundle.
+  outputFileTracingIncludes: {
+    "/*": ["./content/blog/**/*.md"],
+  },
   // Canonical URLs never carry a trailing slash; `/blog/` redirects to
   // `/blog` so the two spellings cannot both be crawled.
   trailingSlash: false,

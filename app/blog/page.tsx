@@ -7,6 +7,7 @@ import { siteUrl } from "@/lib/site-url";
 import { SITE_NAME, JOURNAL_NAME, JOURNAL_TITLE, breadcrumbSchema } from "@/lib/seo";
 import { displayDate, jsonLd } from "@/lib/editorial";
 import { publicIndexSettings } from "@/lib/seo-urls";
+import { staticPosts } from "@/lib/blog-static";
 import { settings, defaults } from "@/lib/settings";
 
 // One description for the meta tag, the Open Graph tag and the social card,
@@ -56,8 +57,10 @@ export default async function Blog() {
       orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
     });
   } catch {
-    // Empty state instead of a 500 while the editorial migration is pending or
-    // the database is unreachable. /blog must stay crawlable and indexable.
+    // Database unreachable: list the published articles in this repository so
+    // the journal keeps working and stays indexable. Drafts have no
+    // publication date and never appear here.
+    posts = staticPosts();
   }
   const categories = [...new Set(posts.map(p => p.category))];
   const trending = posts.filter(p => p.trending);
