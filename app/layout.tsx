@@ -38,6 +38,8 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="google-adsense-account" content="ca-pub-3624892885273135" />
+        {/* Machine-readable index of every public page for AI assistants. */}
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
         {/* Ad hosts are served from more than one origin now (Monetag plus the
             reinstated Adsterra banner's loader host). Warm every one the build
             would actually request, so DNS and TLS are done before the first ad
